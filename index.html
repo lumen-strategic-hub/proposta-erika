@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Proposta Erika Okida</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  /* Layout: coluna única centrada, no padrão visual das propostas Lumen (escuro, dourado). Duas ofertas lado a lado, com o mesmo peso. */
+  :root {
+    color-scheme: dark;
+    --bg: #0C0B0F;
+    --bg-card: #14131A;
+    --bg-card-hi: #191722;
+    --accent: #C9A96E;
+    --accent-soft: rgba(201, 169, 110, 0.12);
+    --text: #E8E4DD;
+    --text-soft: #A6A199;
+    --text-muted: #7C7870;
+    --border: rgba(201, 169, 110, 0.18);
+    --border-hi: rgba(201, 169, 110, 0.4);
+    --white: #FDFCFA;
+    --display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+    --body: 'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: var(--bg); color: var(--text);
+    font-family: var(--body); font-weight: 300; font-size: 15px; line-height: 1.6;
+  }
+  .container {
+    max-width: 980px; margin: 0 auto; padding-block: 56px 72px;
+    padding-left: max(20px, env(safe-area-inset-left, 0px));
+    padding-right: max(20px, env(safe-area-inset-right, 0px));
+    display: flex; flex-direction: column; gap: 60px;
+  }
+  h1, h2, h3 { font-family: var(--display); color: var(--white); text-wrap: balance; }
+
+  .header { text-align: center; }
+  .brand {
+    display: inline-block; margin-bottom: 30px; padding: 8px 20px;
+    border: 1px solid var(--border); border-radius: 100px;
+    font-weight: 500; font-size: 11px; letter-spacing: 4px; text-transform: uppercase; color: var(--accent);
+  }
+  .header h1 { font-weight: 600; font-size: clamp(34px, 6vw, 52px); line-height: 1.15; margin-bottom: 16px; }
+  .header h1 em { color: var(--accent); font-style: italic; font-weight: 400; }
+  .subtitle { color: var(--text-soft); max-width: 600px; margin: 0 auto; line-height: 1.7; }
+
+  .label { font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; }
+  .head { text-align: center; margin-bottom: 28px; }
+  .head h2 { font-size: 30px; font-weight: 600; line-height: 1.2; }
+  .head p { font-size: 14px; color: var(--text-soft); max-width: 600px; margin: 8px auto 0; }
+
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px; padding: 26px 24px; min-width: 0; }
+  .card h3 { font-size: 21px; font-weight: 600; line-height: 1.25; margin-bottom: 10px; }
+  .card p { font-size: 13.5px; color: var(--text-soft); line-height: 1.7; }
+
+  .caminho { list-style: none; display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; position: relative; }
+  .caminho::before { content: ""; position: absolute; top: 22px; left: 10%; right: 10%; height: 1px; background: var(--border-hi); }
+  .passo { position: relative; text-align: center; min-width: 0; }
+  .passo .num {
+    width: 44px; height: 44px; margin: 0 auto 16px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center; position: relative; z-index: 1;
+    background: var(--bg); border: 1px solid var(--accent); color: var(--accent);
+    font-family: var(--display); font-size: 22px; font-weight: 600;
+  }
+  .passo h3 { font-size: 19px; font-weight: 600; line-height: 1.25; margin-bottom: 8px; }
+  .passo p { font-size: 12.5px; color: var(--text-soft); line-height: 1.6; }
+  .nota { font-size: 12.5px; color: var(--text-muted); text-align: center; margin-top: 22px; max-width: 640px; margin-left: auto; margin-right: auto; }
+
+  .ofertas { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
+  .model { background: var(--bg-card-hi); border: 1px solid var(--border-hi); border-radius: 20px; padding: 30px 26px; min-width: 0; display: flex; flex-direction: column; }
+  .tag {
+    align-self: flex-start; display: inline-block; padding: 6px 14px; margin-bottom: 14px;
+    background: var(--accent-soft); border: 1px solid var(--border); border-radius: 100px;
+    font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--accent); font-weight: 500;
+  }
+  .model .name { font-family: var(--display); font-size: 28px; font-weight: 600; color: var(--white); line-height: 1.2; margin-bottom: 6px; }
+  .model .resumo { font-size: 13.5px; color: var(--text-soft); margin-bottom: 20px; }
+  .model ul { list-style: none; display: flex; flex-direction: column; gap: 11px; }
+  .model li { display: flex; gap: 10px; align-items: flex-start; font-size: 13.5px; color: var(--text-soft); line-height: 1.55; }
+  .model li .mark { color: var(--accent); flex-shrink: 0; font-size: 12px; margin-top: 2px; }
+  .model li strong { color: var(--text); font-weight: 500; }
+  .sub { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--accent); margin: 22px 0 12px; }
+  .preco-bloco { margin-top: 26px; padding-top: 24px; border-top: 1px solid var(--border); text-align: center; }
+  .parcela { font-family: var(--display); font-size: 20px; color: var(--accent); }
+  .preco { font-family: var(--display); font-size: 48px; font-weight: 700; color: var(--white); line-height: 1.05; font-variant-numeric: tabular-nums; }
+  .preco span { font-size: .4em; color: var(--accent); font-weight: 400; vertical-align: super; margin-right: 4px; }
+  .avista { font-size: 14px; color: var(--text-soft); margin-top: 10px; }
+  .avista strong { color: var(--text); font-weight: 500; }
+
+  .meses { display: flex; flex-direction: column; gap: 10px; }
+  .mes { display: grid; grid-template-columns: 82px 1fr; gap: 12px; padding: 12px 14px; border: 1px solid var(--border); border-radius: 12px; background: var(--bg-card); }
+  .mes .q { font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--accent); padding-top: 3px; }
+  .mes .t { font-size: 13.5px; color: var(--text); font-weight: 500; line-height: 1.4; }
+  .mes .d { font-size: 12.5px; color: var(--text-soft); line-height: 1.55; margin-top: 2px; }
+  .model .obs { font-size: 12px; color: var(--text-muted); margin-top: 10px; }
+
+  .comparar { margin-top: 18px; border: 1px dashed var(--border-hi); border-radius: 14px; padding: 14px 16px; }
+  .comparar .linha { display: flex; justify-content: space-between; gap: 12px; font-size: 13px; color: var(--text-soft); padding: 4px 0; }
+  .comparar .linha span:last-child { font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--text); }
+  .comparar .total { border-top: 1px solid var(--border); margin-top: 6px; padding-top: 8px; }
+
+  .depois { max-width: 760px; margin: 0 auto; width: 100%; }
+  .tabela { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  .tabela td { padding: 12px 6px; border-bottom: 1px solid var(--border); color: var(--text-soft); vertical-align: top; }
+  .tabela td:last-child { text-align: right; color: var(--text); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .tabela td strong { color: var(--text); font-weight: 500; }
+
+  .fine { font-size: 12px; color: var(--text-muted); text-align: center; line-height: 1.8; max-width: 760px; margin: 0 auto; }
+  .footer { text-align: center; padding-top: 32px; border-top: 1px solid var(--border); }
+  .footer .logo { font-family: var(--display); font-size: 24px; font-weight: 600; color: var(--accent); }
+  .footer p { font-size: 12px; color: var(--text-muted); }
+
+  @media (max-width: 880px) {
+    .grid2, .ofertas { grid-template-columns: 1fr; }
+    .caminho { grid-template-columns: 1fr; gap: 0; }
+    .caminho::before { top: 22px; bottom: 22px; left: 21px; right: auto; width: 1px; height: auto; }
+    .passo { text-align: left; display: grid; grid-template-columns: 44px 1fr; column-gap: 16px; padding-bottom: 22px; }
+    .passo .num { margin: 0; grid-row: span 2; }
+  }
+  @media (max-width: 420px) { .mes { grid-template-columns: 1fr; gap: 4px; } }
+
+  .fases { display: flex; flex-direction: column; gap: 10px; }
+  .fase { background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px; padding: 18px 20px; display: grid; grid-template-columns: 1.25fr 1fr 1fr 0.8fr; gap: 18px; align-items: start; }
+  .fase > div { min-width: 0; }
+  .fase .n { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--accent); margin-bottom: 4px; }
+  .fase h3 { font-size: 21px; font-weight: 600; line-height: 1.2; margin-bottom: 6px; }
+  .fase .o { font-size: 12.5px; color: var(--text-soft); line-height: 1.6; }
+  .fase .q { font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--text-muted); margin-bottom: 4px; }
+  .fase .p { font-size: 13px; color: var(--white); font-weight: 500; margin-bottom: 4px; }
+  .fase ul { list-style: none; display: flex; flex-direction: column; gap: 3px; }
+  .fase li { font-size: 12px; color: var(--text-soft); line-height: 1.5; padding-left: 12px; position: relative; }
+  .fase li::before { content: "·"; position: absolute; left: 2px; color: var(--accent); }
+  .fase .avanca { font-size: 12px; color: var(--accent); background: var(--accent-soft); border-radius: 10px; padding: 8px 10px; line-height: 1.45; }
+  .regras { margin-top: 18px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .regras .card p { font-size: 12.5px; }
+  .regras .card h3 { font-size: 18px; }
+  @media (max-width: 880px) { .regras { grid-template-columns: 1fr; } .fase { grid-template-columns: 1fr; gap: 12px; } }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <header class="header">
+    <div class="brand">Lumen Strategic Hub</div>
+    <h1>Erika, a sua equipe trabalhando <em>sem depender da sua memória</em></h1>
+    <p class="subtitle">Com o César e o Matheus chegando, o trabalho precisa de um caminho claro: como cada pedido entra, quem faz, até quando e onde todo mundo acompanha. A gente organiza esse caminho com você e coloca a tecnologia para carregar a parte repetitiva.</p>
+  </header>
+
+  <section>
+    <div class="head"><div class="label">O que muda no seu dia</div><h2>O que a sua equipe ganha com o trabalho organizado</h2></div>
+    <div class="grid2">
+      <div class="card">
+        <h3>Cada um sabe o que fazer</h3>
+        <p>O passo a passo de como você trabalha fica escrito e combinado. Quem entra na equipe segue o caminho, e você deixa de responder a mesma pergunta várias vezes.</p>
+      </div>
+      <div class="card">
+        <h3>O combinado não se perde</h3>
+        <p>O que ficou combinado numa conversa do Teams vira tarefa com um print: você tira, cola no sistema, e a tarefa nasce com responsável e prazo para você só conferir.</p>
+      </div>
+      <div class="card">
+        <h3>Tudo num lugar só</h3>
+        <p>Você enxerga quem está com o quê, o que vence hoje e o que atrasou, em todos os projetos e empresas que você atende, sem precisar perguntar para ninguém.</p>
+      </div>
+      <div class="card">
+        <h3>Reuniões e metas no mesmo lugar</h3>
+        <p>As próximas entregas levam para o sistema o que sai de cada reunião e as metas da equipe, para você acompanhar o andamento de cada pessoa sem perguntar.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="head"><div class="label">Como funciona</div><h2>Equipe Organizada, fase por fase</h2><p>É a primeira entrega das duas propostas. Prazos em dias úteis, separados entre a Lumen e você.</p></div>
+    <div class="fases">
+      <div class="fase">
+        <div><div class="n">Fase 1</div><h3>Raio-X</h3><div class="o">Uma reunião para entender como o trabalho chega, como anda e onde trava hoje, e combinar o que pode entrar nos prints.</div></div>
+        <div><div class="q">Lumen</div><div class="p">Reunião em até 3 dias úteis após a assinatura</div><ul><li>Conduzir a conversa</li><li>Listar o que precisamos de você</li></ul></div>
+        <div><div class="q">Você</div><div class="p">Até 2 dias úteis após a reunião</div><ul><li>Enviar a lista de projetos e de quem trabalha com você</li><li>Separar 10 prints de exemplo</li></ul></div>
+        <div class="avanca">Avança quando: lista e prints recebidos</div>
+      </div>
+      <div class="fase">
+        <div><div class="n">Fase 2</div><h3>Desenho do fluxo</h3><div class="o">Como cada pedido entra, quem faz o quê, as etapas de cada tipo de projeto e quem vê o quê.</div></div>
+        <div><div class="q">Lumen</div><div class="p">Até 5 dias úteis</div><ul><li>Desenhar o fluxo</li><li>Apresentar para você</li></ul></div>
+        <div><div class="q">Você</div><div class="p">Até 2 dias úteis</div><ul><li>Aprovar em uma rodada</li><li>Criar as contas das ferramentas, em seu nome</li></ul></div>
+        <div class="avanca">Avança quando: fluxo aprovado e contas criadas</div>
+      </div>
+      <div class="fase">
+        <div><div class="n">Fase 3</div><h3>Montagem</h3><div class="o">O sistema com os seus projetos e a sua equipe, e o print que vira tarefa.</div></div>
+        <div><div class="q">Lumen</div><div class="p">Até 10 dias úteis</div><ul><li>Montar quadros, agenda e o dia de cada pessoa</li><li>Construir o print que vira tarefa</li></ul></div>
+        <div><div class="q">Você</div><div class="p">Até 2 dias úteis para dúvidas</div><ul><li>Responder o que surgir na montagem</li></ul></div>
+        <div class="avanca">Avança quando: tudo montado</div>
+      </div>
+      <div class="fase">
+        <div><div class="n">Fase 4</div><h3>Teste interno</h3><div class="o">A Lumen testa tudo antes de chegar na equipe, com os seus 10 prints e situações reais do seu dia a dia.</div></div>
+        <div><div class="q">Lumen</div><div class="p">Até 3 dias úteis</div><ul><li>Testar o fluxo de ponta a ponta</li><li>Corrigir o que falhar</li></ul></div>
+        <div><div class="q">Você</div><div class="p">Nada nesta fase</div><ul><li>Só aguardar o aviso para começar</li></ul></div>
+        <div class="avanca">Avança quando: nenhuma falha no teste</div>
+      </div>
+      <div class="fase">
+        <div><div class="n">Fase 5</div><h3>Equipe usando</h3><div class="o">Treinamento gravado com você, o César e o Matheus, uma semana de uso e os ajustes.</div></div>
+        <div><div class="q">Lumen</div><div class="p">Até 5 dias úteis de ajustes</div><ul><li>Treinar a equipe</li><li>Fazer os ajustes da lista</li><li>Entregar o manual de uso</li></ul></div>
+        <div><div class="q">Você e a equipe</div><div class="p">5 dias úteis de uso</div><ul><li>Usar no dia a dia</li><li>Anotar os ajustes numa lista única</li></ul></div>
+        <div class="avanca">Fica pronto quando você aprova. Seguem 30 dias de ajustes</div>
+      </div>
+    </div>
+    <div class="regras">
+      <div class="card"><h3>Como os prazos funcionam</h3><p>O prazo da Lumen começa quando a fase anterior está aprovada e os materiais estão completos. Se a parte de você atrasar, o prazo da Lumen pausa e continua quando chegar. Somando as fases, a parte da Lumen leva até 26 dias úteis.</p></div>
+      <div class="card"><h3>Quem participa</h3><p>Na Lumen, a Paula cuida da implementação e dos testes, e a Denise do processo e da gestão. Do seu lado, você aprova cada fase, e o César e o Matheus usam e testam.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="head"><div class="label">Investimento</div><h2>Duas formas de seguir</h2><p>As duas entregam a Equipe Organizada. A diferença está no que acontece depois dela.</p></div>
+    <div class="ofertas">
+
+      <div class="model">
+        <div class="tag">Projeto · começo, meio e fim</div>
+        <div class="name">Equipe Organizada</div>
+        <div class="resumo">A organização completa, entregue e funcionando. Sem mensalidade.</div>
+        <ul>
+          <li><span class="mark">✓</span><span><strong>Raio-X</strong> de como o seu trabalho chega e anda hoje</span></li>
+          <li><span class="mark">✓</span><span><strong>Fluxo desenhado</strong>: quem faz o quê e as etapas de cada tipo de projeto</span></li>
+          <li><span class="mark">✓</span><span><strong>Sistema de gestão montado</strong>, com quadros, agenda e o dia de cada pessoa</span></li>
+          <li><span class="mark">✓</span><span><strong>Print que vira tarefa</strong>, com responsável e prazo, testado com os seus prints</span></li>
+          <li><span class="mark">✓</span><span><strong>Treinamento gravado</strong> da equipe e manual de uso</span></li>
+          <li><span class="mark">✓</span><span><strong>30 dias de ajustes</strong> depois da entrega, com a equipe usando</span></li>
+          <li><span class="mark">✓</span><span><strong>Tudo em seu nome</strong>: o sistema e os dados são seus</span></li>
+        </ul>
+        <div class="preco-bloco">
+          <div class="parcela">12x de</div>
+          <div class="preco"><span>R$</span>890</div>
+          <p class="avista">ou <strong>R$ 8.900 à vista</strong>, com desconto</p>
+        </div>
+      </div>
+
+      <div class="model">
+        <div class="tag">6 meses · a Lumen como seu setor de tecnologia</div>
+        <div class="name">Equipe Organizada + Evolução</div>
+        <div class="resumo">A organização completa, mais quatro entregas novas e a Lumen cuidando do sistema com você durante 6 meses.</div>
+        <div class="sub">As entregas, nesta ordem</div>
+        <div class="meses">
+          <div class="mes"><div class="q">1ª entrega</div><div><div class="t">Equipe Organizada</div><div class="d">Raio-X, fluxo, sistema, print que vira tarefa, teste e treinamento, nas fases acima.</div></div></div>
+          <div class="mes"><div class="q">2ª entrega</div><div><div class="t">Reunião vira tarefa</div><div class="d">Você cola a transcrição da reunião e ela vira a lista do que cada um ficou de fazer, direto no sistema, com responsável e prazo. Parte da Lumen: até 10 dias úteis.</div></div></div>
+          <div class="mes"><div class="q">3ª entrega</div><div><div class="t">Painel de metas</div><div class="d">As metas da equipe e a carga de cada pessoa num só painel, ao lado das tarefas. Você define as metas e a Lumen monta em até 10 dias úteis.</div></div></div>
+          <div class="mes"><div class="q">4ª entrega</div><div><div class="t">Modelos de projeto</div><div class="d">Um quadro pronto para cada tipo de projeto que você implementa, com as etapas e o checklist. Quando entra um cliente novo, você abre o modelo e as tarefas já nascem distribuídas para o César e o Matheus. Parte da Lumen: até 7 dias úteis depois de mapear os tipos de projeto com você.</div></div></div>
+          <div class="mes"><div class="q">5ª entrega</div><div><div class="t">Explica uma vez</div><div class="d">Uma base com o seu jeito de trabalhar, feita a partir dos seus materiais e explicações, que responde as dúvidas da equipe antes de chegarem em você. Você explica uma vez e ela responde sempre. Parte da Lumen: até 10 dias úteis depois de receber os materiais.</div></div></div>
+        </div>
+        <p class="obs">Cada entrega começa quando a anterior fica pronta. Você pode trocar a ordem pelo WhatsApp.</p>
+        <div class="sub">Durante os 6 meses</div>
+        <ul>
+          <li><span class="mark">✓</span><span><strong>Até 4 horas por mês de ajustes</strong> que você e a equipe pedirem, conforme o uso mostrar o que melhorar</span></li>
+          <li><span class="mark">✓</span><span><strong>Suporte pelo WhatsApp</strong> para dúvidas e pedidos do dia a dia</span></li>
+          <li><span class="mark">✓</span><span><strong>Gente nova na equipe</strong>: acesso e treinamento de quem entrar</span></li>
+          <li><span class="mark">✓</span><span><strong>Sistema sempre funcionando</strong>: correções e atualizações incluídas</span></li>
+        </ul>
+        <div class="comparar">
+          <div class="linha"><span>Projeto Equipe Organizada</span><span>R$ 8.900</span></div>
+          <div class="linha"><span>Reunião vira tarefa, avulsa</span><span>R$ 3.900</span></div>
+          <div class="linha"><span>Painel de metas, avulso</span><span>R$ 4.900</span></div>
+          <div class="linha"><span>Modelos de projeto, avulso</span><span>R$ 2.900</span></div>
+          <div class="linha"><span>Explica uma vez, avulso</span><span>R$ 4.900</span></div>
+          <div class="linha"><span>5 meses de manutenção</span><span>R$ 2.500</span></div>
+          <div class="linha"><span>Ajustes e suporte: 4 horas por mês, 5 meses</span><span>R$ 5.000</span></div>
+          <div class="linha total"><span>Contratando separado</span><span>R$ 33.000</span></div>
+          <div class="linha total"><span>No acompanhamento de 6 meses</span><span>R$ 25.200</span></div>
+        </div>
+        <div class="preco-bloco">
+          <div class="parcela">6x de</div>
+          <div class="preco"><span>R$</span>4.200</div>
+          <p class="avista">por mês, durante 6 meses, com ajustes e suporte incluídos</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="depois">
+    <div class="head"><div class="label">Depois do projeto</div><h2>Se você escolher o projeto e quiser continuar</h2><p>Cada nova entrega vira um projeto próprio, orçado antes.</p></div>
+    <table class="tabela">
+      <tr><td><strong>Reunião vira tarefa</strong></td><td>R$ 3.900</td></tr>
+      <tr><td><strong>Painel de metas</strong></td><td>R$ 4.900</td></tr>
+      <tr><td><strong>Modelos de projeto</strong></td><td>R$ 2.900</td></tr>
+      <tr><td><strong>Explica uma vez</strong></td><td>R$ 4.900</td></tr>
+      <tr><td><strong>Manutenção</strong>: correções, atualizações e dúvidas de uso</td><td>R$ 500 por mês, opcional</td></tr>
+      <tr><td><strong>Ajustes e pedidos novos</strong> fora de uma entrega</td><td>R$ 250 por hora</td></tr>
+    </table>
+  </section>
+
+  <p class="fine">As ferramentas do sistema ficam em seu nome e são pagas por você direto a cada fornecedor: cerca de R$ 200 a R$ 220 por mês para uma equipe de até 5 pessoas. Antes de começar, a gente combina com você o que pode e o que não pode entrar nos prints e nas transcrições, por causa das regras das empresas que você atende.</p>
+
+  <footer class="footer">
+    <div class="logo">Lumen</div>
+    <p>Strategic Hub</p>
+  </footer>
+
+</div>
+
+</body>
+</html>
